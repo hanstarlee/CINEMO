@@ -35,12 +35,46 @@ header p{margin:14px 0 0;color:var(--mute);max-width:46em}
 .card:hover .go::after{width:34px}
 .cur{grid-column:1/-1;margin-top:28px;font-size:14px;color:var(--mute)}
 @media (max-width:960px){.card{grid-column:1/-1}header .lb.side,header .body,.common{grid-column:1/-1}.common{grid-template-columns:1fr}header .body{margin-top:14px}}
+.round.wrap{padding-top:clamp(60px,7vw,120px);padding-bottom:clamp(40px,4vw,70px)}
+.round .rtop{grid-column:1/-1;display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--ink);margin-bottom:clamp(50px,6vw,100px)}
+.round .lb.side{grid-column:1/span 3;padding-top:8px}
+.round .body{grid-column:4/-1}
+.round p{margin:14px 0 0;color:var(--mute);max-width:46em}
+.site{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
+.site .logo{font-size:13px;font-weight:700;letter-spacing:.12em}
+@media (max-width:960px){.round .lb.side,.round .body{grid-column:1/-1}}
 </style>
 </head>
 <body>
+<div class="wrap site lb"><span class="logo">CINEMO</span><span>Design Showing · Drafts Hub</span></div>
+<section class="wrap g round">
+  <div class="rtop lb"><span>Round 02 · 3-Chapter Structure</span><span>2026.12.02</span></div>
+  <p class="lb side">Round 02</p>
+  <div class="body">
+    <h1>큰 단위 세 개에만 번호를,<br>01 서비스 기획 · 02 디자인 기획 · 03 결과물.</h1>
+    <p>챕터마다 영문 타이틀과 큰 외곽선 넘버로 여는 표지가 한 번씩만 나오고, 아래에서 올라오는 연출은 모두 빼고 부드러운 페이드만 남겼어요. 본문은 왼쪽 라벨 열 고정 + 오른쪽 9칸 그리드 그대로예요.</p>
+  </div>
+</section>
+<main class="wrap g cards">
+  <a class="card" href="r2-a/"><img src="thumbs/r2a.webp" alt="2차 시안 A 미리보기: 큰 외곽선 숫자와 영문 타이틀, 목차가 있는 챕터 표지"><div class="tx">
+    <span class="k"><i>A</i><span class="lb">Monograph</span></span>
+    <h2>모노그래프</h2>
+    <p>라이트 톤 에디토리얼. 왼쪽 아래 큰 외곽선 넘버, 오른쪽에 영문 타이틀과 챕터 목차를 선으로 정리했어요. 가장 담백하고 정돈된 쇼잉.</p>
+    <span class="go">시안 보기</span></div></a>
+  <a class="card" href="r2-b/"><img src="thumbs/r2b.webp" alt="2차 시안 B 미리보기: 보라빛 헤이즈가 깔린 어두운 챕터 표지"><div class="tx">
+    <span class="k"><i>B</i><span class="lb">Cinema</span></span>
+    <h2>시네마 챕터</h2>
+    <p>챕터 표지를 표지와 같은 보라 헤이즈·호라이즌 라인의 다크 화면으로. 오른쪽 위에 01 · 02 · 03 챕터 표시가 작게 따라다녀요. 브랜드 무드가 가장 강해요.</p>
+    <span class="go">시안 보기</span></div></a>
+  <a class="card" href="r2-c/"><img src="thumbs/r2c.webp" alt="2차 시안 C 미리보기: 타이틀 옆에 큰 이미지가 있는 챕터 표지"><div class="tx">
+    <span class="k"><i>C</i><span class="lb">Poster</span></span>
+    <h2>포스터 스플릿</h2>
+    <p>왼쪽은 넘버·타이틀·목차, 오른쪽은 챕터를 대표하는 큰 비주얼(차량 실내, 로고 설계도와 컬러, 시네마 홈 화면). 디자인 결과물이 가장 먼저 보여요.</p>
+    <span class="go">시안 보기</span></div></a>
+</main>
 <header class="wrap g">
-  <div class="top lb"><span>CINEMO · Design Showing</span><span>Layout Drafts · 2026.12.02</span></div>
-  <p class="lb side">Drafts</p>
+  <div class="top lb"><span>Round 01 · Layout Drafts</span><span>2026.12.02</span></div>
+  <p class="lb side">Round 01</p>
   <div class="body">
     <h1>콘텐츠는 그대로,<br>레이아웃만 다르게 세 가지.</h1>
     <p>세 시안 모두 같은 콘텐츠와 인터랙션을 담고 있어요. 작은 라벨은 왼쪽 3칸에 고정되고, 강조문과 콘텐츠는 오른쪽 9칸 안에서만 스크롤돼요.</p>
