@@ -46,9 +46,12 @@ h2{text-wrap:balance}
 .lead{max-width:44em;margin-top:22px;color:var(--mute)}
 .head{row-gap:18px;padding-top:clamp(110px,13vw,190px);padding-bottom:clamp(44px,5vw,80px)}
 
-.ghost{position:absolute;z-index:0;right:-1vw;top:clamp(40px,5vw,90px);font-weight:800;font-size:clamp(120px,19vw,360px);line-height:.8;letter-spacing:-.05em;color:var(--ghost);filter:blur(var(--gb,12px));pointer-events:none;user-select:none;white-space:nowrap;transform:translateX(var(--gx,0))}
-.js .rv{transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
-.js .rv:not(.in){opacity:.18;transform:translateY(26px);filter:blur(5px)}
+.ghost{position:absolute;z-index:0;right:-1vw;top:clamp(40px,5vw,90px);font-weight:800;font-size:clamp(120px,19vw,360px);line-height:.8;letter-spacing:-.05em;color:var(--ghost);pointer-events:none;user-select:none;white-space:nowrap;transform:translate3d(var(--gx,0),0,0);will-change:transform}
+.ghost .g-s,.ghost .g-b{display:block;will-change:opacity}
+.ghost .g-s{filter:blur(2.5px);opacity:0}
+.ghost .g-b{position:absolute;left:0;top:0;filter:blur(16px)}
+.js .rv{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv:not(.in){opacity:.18;transform:translateY(26px)}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 
 /* ===== cover: the arc draws, CINEMO flickers on in a violet haze ===== */
@@ -56,7 +59,7 @@ h2{text-wrap:balance}
 .cv-glow{position:absolute;left:0;top:0;width:calc(1400 * var(--u));height:calc(900 * var(--u));min-width:640px;min-height:420px;pointer-events:none;transform:translate(50vw,50vh) translate(-50%,-50%);will-change:transform;
   background:radial-gradient(closest-side,rgba(120,70,255,.45),rgba(80,40,200,.15) 60%,transparent)}
 .cv-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
-.cv-logo{display:block;width:max(250px,calc(600 * var(--u)));height:auto;overflow:visible;fill:#D9CCFF;opacity:0;
+.cv-logo{display:block;will-change:opacity;width:max(250px,calc(600 * var(--u)));height:auto;overflow:visible;fill:#D9CCFF;opacity:0;
   filter:drop-shadow(0 0 calc(14 * var(--u)) rgba(150,100,255,.9)) drop-shadow(0 0 calc(48 * var(--u)) rgba(120,70,255,.6))}
 .cv-arc{display:block;width:max(340px,calc(820 * var(--u)));height:max(30px,calc(70 * var(--u)));margin-top:calc(26 * var(--u));overflow:visible}
 .cv-arc path{fill:none;stroke:#B58CFF;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #8F5BFF);vector-effect:non-scaling-stroke}
@@ -162,13 +165,15 @@ h2{text-wrap:balance}
 
 /* ===== CINEMA MODE moment ===== */
 .dim{height:260vh;background:var(--paper);color:var(--ink)}
+.dim__bg{position:absolute;inset:0;background:#0A0A0A;opacity:0;will-change:opacity;pointer-events:none}
+.dim__pin > :not(.dim__bg):not(.horizon){position:relative}
 .dim__pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:0 20px}
 .lights{display:flex;gap:clamp(22px,4vw,60px);margin-bottom:clamp(48px,7vh,90px)}
 .lights i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(10,10,10,.12),0 0 16px 4px rgba(255,246,228,.95);transition:background .5s ease,box-shadow .5s ease}
 .lights i.off{background:#1B1A1E;box-shadow:0 0 0 1px rgba(242,242,242,.06)}
 .dim__mode{font-family:var(--f-disp);font-size:clamp(16px,1.4vw,22px);letter-spacing:.06em;margin-bottom:30px;opacity:.85}
 .dim__l1,.dim__l2{font-size:clamp(36px,5.6vw,96px);font-weight:600;letter-spacing:-.03em;line-height:1.18}
-.horizon{position:absolute;left:50%;bottom:16vh;height:1px;width:72vw;transform:translateX(-50%) scaleX(var(--hz,0));background:linear-gradient(90deg,transparent,var(--violet) 30%,#E4D9FF 50%,var(--violet) 70%,transparent);box-shadow:0 0 60px 10px rgba(168,132,252,.28);opacity:var(--hz,0)}
+.horizon{position:absolute;left:50%;bottom:16vh;height:1px;width:72vw;transform:translateX(-50%) scaleX(var(--hz,0));background:linear-gradient(90deg,transparent,var(--violet) 30%,#E4D9FF 50%,var(--violet) 70%,transparent);box-shadow:0 0 60px 10px rgba(168,132,252,.28);opacity:var(--hz,0);will-change:transform,opacity}
 
 /* ===== screens walkthrough ===== */
 .screens{padding-bottom:clamp(80px,10vw,160px)}
@@ -335,7 +340,7 @@ h2{text-wrap:balance}
 .expand__copy{position:absolute;left:0;right:0;top:clamp(64px,10vh,110px);z-index:2}
 .expand__copy h3{margin-top:12px;color:var(--snow)}
 .expand__copy .tag{color:#A3A2AA}
-.expand__frame{position:absolute;left:50%;top:58%;width:min(42vw,720px);aspect-ratio:16/9;transform:translate(-50%,-50%);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(242,242,242,.1)}
+.expand__frame{position:absolute;left:50%;top:50%;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform;border-radius:0;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(242,242,242,.1)}
 .expand__frame img{width:100%;height:100%;object-fit:contain}
 .expand__cap{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,6vh,64px);opacity:0}
 .expand__cap p{max-width:32em;font-size:clamp(18px,1.4vw,22px);font-weight:500;color:var(--snow)}
@@ -598,6 +603,7 @@ h2{text-wrap:balance}
 <!-- CINEMA MODE moment -->
 <section id="dim" class="dim" aria-label="CINEMA MODE">
   <div class="dim__pin" id="dimPin">
+    <i class="dim__bg" id="dimBg" aria-hidden="true"></i>
     <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="dim__mode">CINEMA MODE</p>
     <p class="dim__l1">준비가 완료되면,</p>
@@ -735,8 +741,16 @@ h2{text-wrap:balance}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
   root.classList.add('js');
-  let vh = innerHeight, vw = innerWidth;
-  const pinP = el => { const r = el.getBoundingClientRect(); const t = r.height - vh; return t > 0 ? clamp(-r.top / t) : (r.top < 0 ? 1 : 0); };
+  let vh = innerHeight, vw = innerWidth, sy = scrollY;
+  // layout is measured once and cached, so scrolling never forces the browser to re-layout mid-frame
+  const G = new Map();
+  const track = el => { G.set(el, { t: 0, h: 0 }); return el; };
+  function measure() {
+    sy = scrollY;
+    G.forEach((g, el) => { const r = el.getBoundingClientRect(); g.t = r.top + sy; g.h = r.height; });
+  }
+  const rect = el => { const g = G.get(el); const top = g.t - sy; return { top, bottom: top + g.h, height: g.h }; };
+  const pinP = el => { const r = rect(el); const t = r.height - vh; return t > 0 ? clamp(-r.top / t) : (r.top < 0 ? 1 : 0); };
 
   /* reveal */
   const rvs = $$('.rv');
@@ -762,22 +776,22 @@ h2{text-wrap:balance}
     else if (e.intersectionRatio === 0) cvSeen = false;
   }), { threshold: [0, .6] }).observe(coverSec);
   // the violet haze follows the pointer and rests at the centre
-  let cvFollow = false, cmx = 0, cmy = 0, gx = innerWidth / 2, gy = innerHeight / 2;
-  coverSec.addEventListener('pointermove', e => { const r = coverSec.getBoundingClientRect(); cmx = e.clientX - r.left; cmy = e.clientY - r.top; cvFollow = true; });
-  coverSec.addEventListener('pointerleave', () => { cvFollow = false; });
-  (function haze() {
-    const r = coverSec.getBoundingClientRect();
-    if (r.bottom > 0) {
-      const tx = cvFollow ? cmx : r.width / 2, ty = cvFollow ? cmy : r.height / 2;
-      gx += (tx - gx) * (reduce ? 1 : .07); gy += (ty - gy) * (reduce ? 1 : .07);
-      cvGlow.style.transform = `translate(${gx.toFixed(1)}px, ${gy.toFixed(1)}px) translate(-50%, -50%)`;
-    }
-    requestAnimationFrame(haze);
-  })();
+  track(coverSec);
+  let cvFollow = false, cmx = 0, cmy = 0, gx = innerWidth / 2, gy = innerHeight / 2, hazeOn = false;
+  function haze() {
+    const r = rect(coverSec), tx = cvFollow ? cmx : vw / 2, ty = cvFollow ? cmy : r.height / 2;
+    gx += (tx - gx) * (reduce ? 1 : .07); gy += (ty - gy) * (reduce ? 1 : .07);
+    cvGlow.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+    hazeOn = Math.abs(tx - gx) + Math.abs(ty - gy) > .5;
+    if (hazeOn) requestAnimationFrame(haze);
+  }
+  const wakeHaze = () => { if (!hazeOn) { hazeOn = true; requestAnimationFrame(haze); } };
+  coverSec.addEventListener('pointermove', e => { cmx = e.clientX; cmy = e.clientY + sy - G.get(coverSec).t; cvFollow = true; wakeHaze(); });
+  coverSec.addEventListener('pointerleave', () => { cvFollow = false; wakeHaze(); });
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   /* your personal cinema: the camera turns to face the display, then light runs across the logo */
-  const shot = $('#shot'), shF = $('#shotFrame'), shP = $('#shPhoto'), shS = $('#shScreen'), shSheen = $('#shSheen');
+  const shot = track($('#shot')), shF = $('#shotFrame'), shP = $('#shPhoto'), shS = $('#shScreen'), shSheen = $('#shSheen');
   const Q = [[853, 427], [2070, 320], [2000, 1204], [720, 1100]];   // display glass corners in the 2400×1532 photo
   function solve8(A, b) {
     const n = 8; for (let i = 0; i < n; i++) A[i].push(b[i]);
@@ -806,8 +820,9 @@ h2{text-wrap:balance}
   }
   let shP_ = 0;
   function updShot() {
-    const r = shot.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.5) return;
+    const r = rect(shot); if (r.bottom < -vh || r.top > vh * 1.5) { shP_ = 0; return; }
     const p = shP_ = pinP(shot);
+    if (p >= .9) wakeSheen();
     const e = reduce ? (p > .4 ? 1 : 0) : ease(ss(.08, .64, p));
     const z = 1 + .05 * (1 - ss(0, .1, p)), bx = ox * z + (1 - z) * fw / 2, by = oy * z + (1 - z) * fh / 2;
     const T = [[tx, ty], [tx + tw, ty], [tx + tw, ty + th], [tx, ty + th]];
@@ -821,14 +836,16 @@ h2{text-wrap:balance}
   }
   function setSheen(t) { const x = lerp(-700, 2600, t < 0 ? 0 : t); shSheen.setAttribute('x1', x.toFixed(0)); shSheen.setAttribute('x2', (x + 500).toFixed(0)); }
   // once the screen faces us, the light keeps passing over the logo every few seconds
-  let shT0 = 0;
-  (function idle(now) {
-    if (!reduce && shP_ >= .9) { if (!shT0) shT0 = now; setSheen(ss(.0, .45, ((now - shT0) % 4800) / 4800)); } else shT0 = 0;
-    requestAnimationFrame(idle);
-  })(performance.now());
+  let shT0 = 0, sheenOn = false;
+  function sheenLoop(now) {
+    if (reduce || shP_ < .9) { sheenOn = false; shT0 = 0; return; }
+    if (!shT0) shT0 = now; setSheen(ss(.0, .45, ((now - shT0) % 4800) / 4800));
+    requestAnimationFrame(sheenLoop);
+  }
+  function wakeSheen() { if (!sheenOn && !reduce) { sheenOn = true; requestAnimationFrame(sheenLoop); } }
 
   /* 3 -> 0 collapse */
-  const collapse = $('#collapse'), rowA = $('#rowA'), rowB = $('#rowB'), cnt = $('#cnt'), cnote = $('#cnote');
+  const collapse = track($('#collapse')), rowA = $('#rowA'), rowB = $('#rowB'), cnt = $('#cnt'), cnote = $('#cnote');
   const aFirst = $('[data-a="first"]', rowA), aLast = $('[data-a="last"]', rowA), aEnv = $$('[data-a="env"]', rowA), aArrows = $$('.arrow', rowA);
   const bFirst = $('[data-b="first"]', rowB), bLast = $('[data-b="last"]', rowB), bStart = $('[data-b="start"]', rowB), bArrows = $$('.arrow', rowB);
   let cd = null;
@@ -839,7 +856,7 @@ h2{text-wrap:balance}
     cd = { first: d(aFirst, bFirst), last: d(aLast, bLast), env: aEnv.map(e => { const p = center(e); return [s[0] - p[0], s[1] - p[1]]; }) };
   }
   function updCollapse() {
-    const r = collapse.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.5) return;
+    const r = rect(collapse); if (r.bottom < -vh || r.top > vh * 1.5) return;
     if (!cd) measureCollapse();
     const p = pinP(collapse); let left = 3;
     aEnv.forEach((el, i) => {
@@ -855,24 +872,24 @@ h2{text-wrap:balance}
     const ks = ss(.42, .74, p); bStart.style.opacity = ks; bStart.style.transform = `scale(${lerp(.82, 1, ks)})`;
     bArrows.forEach(a => a.style.opacity = ss(.72, .86, p));
     cnote.style.opacity = .3 + .7 * ss(.75, .9, p);
-    cnt.textContent = left;
+    if (cnt.textContent != left) cnt.textContent = left;
   }
 
   /* CINEMA MODE: lights down */
-  const dim = $('#dim'), dimPin = $('#dimPin'), dimL2 = $('#dimL2'), lights = $$('.lights i'), horizon = $('.horizon');
+  const dim = track($('#dim')), dimPin = $('#dimPin'), dimBg = $('#dimBg'), dimL2 = $('#dimL2'), lights = $$('.lights i'), horizon = $('.horizon');
   const PAPER = [231, 230, 234], NIGHT = [10, 10, 10], INK = [10, 10, 10], SNOW = [242, 242, 242];
   const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(',')})`;
   function updDim() {
-    const r = dim.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.5) return;
+    const r = rect(dim); if (r.bottom < -vh || r.top > vh * 1.5) return;
     const p = pinP(dim), d = ss(.04, .7, p), f = ss(.28, .52, p);
-    dim.style.background = mix(PAPER, NIGHT, d); dimPin.style.color = mix(INK, SNOW, f);
+    dimBg.style.opacity = d.toFixed(3); dimPin.style.color = mix(INK, SNOW, f);
     lights.forEach((l, i) => l.classList.toggle('off', p > .1 + i * .055));
     const k = ss(.5, .7, p); dimL2.style.opacity = .12 + .88 * k; dimL2.style.transform = `translateY(${(1 - k) * 18}px)`;
     horizon.style.setProperty('--hz', ss(.68, .95, p).toFixed(3));
   }
 
   /* screens walkthrough */
-  const steps = $$('#steps .step'), sFill = $('#sFill'), sTrack = $('.strack'), scr = $('#scr'), scapL = $('#scapL');
+  const steps = $$('#steps .step').map(track), sFill = $('#sFill'), sTrack = track($('.strack')), scr = $('#scr'), scapL = $('#scapL');
   const lay = n => $(`[data-l="${n}"]`, scr);
   const Lh = lay('home'), Lm = [0, 1, 2, 3, 4].map(i => lay('m' + i)), Lv = lay('view'), Lt = [0, 1, 2].map(i => lay('t' + i));
   const Lc = lay('ctrl'), Ls = lay('stop'), Lp = lay('panel'), Ld = lay('dd'), tp = $('#tp'), trail = $('#trail');
@@ -881,11 +898,11 @@ h2{text-wrap:balance}
   const TAPS = { 0: [22.97, 50.56], 4: [61.46, 38.89], 6: [90.36, 59.26] };   // % of the 1920×1080 screen
   let sCur = -1;
   function updScreens() {
-    const tr = sTrack.getBoundingClientRect(); if (tr.bottom < -vh || tr.top > vh * 1.5) return;
+    const tr = rect(sTrack); if (tr.bottom < -vh || tr.top > vh * 1.5) return;
     const line = vh * .55;
     sFill.style.setProperty('--jf', clamp((line - tr.top) / tr.height).toFixed(4));
     let cur = 0, local = 0;
-    steps.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= line) { cur = i; local = clamp((line - r.top) / r.height); } s.classList.toggle('reached', r.top <= line); });
+    steps.forEach((s, i) => { const r = rect(s); if (r.top <= line) { cur = i; local = clamp((line - r.top) / r.height); } s.classList.toggle('reached', r.top <= line); });
     if (cur !== sCur) { sCur = cur; steps.forEach((s, i) => s.classList.toggle('on', i === cur)); scapL.innerHTML = `<b>0${cur + 1}</b> ${caps[cur]}`; }
     on(Lh, cur === 0 || cur === 1);
     const mi = cur === 1 ? Math.min(4, Math.floor(ss(.04, .8, local) * 5)) : (cur > 1 ? 4 : -1);
@@ -909,19 +926,20 @@ h2{text-wrap:balance}
   }
 
   /* motif 02: screen expansion (ends at full width, never cropped) */
-  const ex = $('#expand'), exFrame = $('#exFrame'), exCopy = $('#exCopy'), exCap = $('#exCap');
+  const ex = track($('#expand')), exFrame = $('#exFrame'), exCopy = $('#exCopy'), exCap = $('#exCap');
   function updExpand() {
-    const r = ex.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.5) return;
+    const r = rect(ex); if (r.bottom < -vh || r.top > vh * 1.5) return;
     const p = pinP(ex), e = reduce ? (p > .4 ? 1 : 0) : ss(.1, .72, p);
     const w0 = vw < 800 ? vw * .86 : Math.min(vw * .42, 720), w1 = Math.min(vw, vh * 16 / 9);
-    const w = lerp(w0, w1, e);
-    exFrame.style.width = w + 'px'; exFrame.style.top = lerp(58, 50, e) + '%'; exFrame.style.borderRadius = lerp(16, 0, e) + 'px';
-    exCopy.style.opacity = 1 - ss(.05, .4, p); exCopy.style.transform = `translateY(${-ss(.05, .4, p) * 30}px)`;
+    const k = lerp(w0, w1, e) / w1;
+    exFrame.style.transform = `translate3d(-50%, calc(-50% + ${(lerp(8, 0, e) * vh / 100).toFixed(1)}px), 0) scale(${k.toFixed(4)})`;
+    exFrame.style.borderRadius = (16 * (1 - e) / k).toFixed(1) + 'px';
+    exCopy.style.opacity = 1 - ss(.05, .4, p); exCopy.style.transform = `translate3d(0, ${-ss(.05, .4, p) * 30}px, 0)`;
     exCap.style.opacity = ss(.74, .9, p);
   }
 
   /* motif 03: spotlight moves while the whole screen is pinned in view */
-  const prioPin = $('#prioPin'), spot = $('#spot'), pBtns = $$('#prioList button');
+  const prioPin = track($('#prioPin')), spot = $('#spot'), pBtns = $$('#prioList button');
   const zones = [[0, 0, 100, 52.1], [1.6, 63.5, 96.8, 33.5], [84.6, 56.6, 12.6, 5.4]];
   let hoverZ = null, autoZ = -2;
   function showZone(i) {
@@ -934,22 +952,24 @@ h2{text-wrap:balance}
     b.addEventListener('mouseenter', onz); b.addEventListener('focus', onz); b.addEventListener('mouseleave', off); b.addEventListener('blur', off); b.addEventListener('click', onz);
   });
   function updPrio() {
-    const r = prioPin.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+    const r = rect(prioPin); if (r.bottom < 0 || r.top > vh) return;
     let z = -1; if (vw > 860) { const p = pinP(prioPin); z = p < .14 ? -1 : Math.min(2, Math.floor((p - .14) / .8 * 3)); }
     if (z !== autoZ) { autoZ = z; if (hoverZ === null) showZone(z); }
   }
 
   /* ghosts + phones */
-  const ghosts = $$('.ghost'), phones = $$('#phones .phone');
+  const ghosts = $$('.ghost'), phones = $$('#phones .phone').map(track);
+  ghosts.forEach(g => { const t = g.textContent; g.innerHTML = `<span class="g-s">${t}</span><span class="g-b">${t}</span>`; track(g.parentElement); });
   function updGhosts() {
     ghosts.forEach(g => {
-      const r = g.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      const r = rect(g.parentElement); if (r.bottom < 0 || r.top > vh) return;
       const t = ss(0, .9, clamp(1 - r.top / vh));
-      g.style.setProperty('--gb', lerp(16, 2.5, t).toFixed(1) + 'px'); g.style.setProperty('--gx', lerp(6, 0, t).toFixed(2) + 'vw');
+      g.firstChild.style.opacity = t.toFixed(3); g.lastChild.style.opacity = (1 - t).toFixed(3);
+      g.style.setProperty('--gx', lerp(6, 0, t).toFixed(2) + 'vw');
     });
     if (reduce || vw < 860) return;
     phones.forEach(ph => {
-      const r = ph.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      const r = rect(ph); if (r.bottom < 0 || r.top > vh) return;
       ph.querySelector('img').style.setProperty('--ty', ((r.top + r.height / 2 - vh / 2) / vh * 46 * +ph.dataset.par).toFixed(1) + 'px');
     });
   }
@@ -964,12 +984,22 @@ h2{text-wrap:balance}
   if (reduce) $$('.flow-anim').forEach(s => s.remove());
 
   let ticking = false;
-  function frame() { ticking = false; updShot(); updCollapse(); updDim(); updExpand(); updScreens(); updPrio(); updGhosts(); }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-  addEventListener('resize', () => { vh = innerHeight; vw = innerWidth; cd = null; layoutShot(); frame(); });
-  addEventListener('load', () => { cd = null; frame(); });
-  if (document.fonts) document.fonts.ready.then(() => { cd = null; frame(); });
-  layoutShot(); frame();
+  function frame() { ticking = false; sy = scrollY; updShot(); updCollapse(); updDim(); updExpand(); updScreens(); updPrio(); updGhosts(); }
+  const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', tick, { passive: true });
+  function relayout() { vh = innerHeight; vw = innerWidth; cd = null; layoutShot(); measure(); frame(); wakeHaze(); }
+  // phones resize the viewport while the address bar slides; only a real width change re-lays the page
+  let lastW = innerWidth, rlT = 0;
+  addEventListener('resize', () => {
+    if (innerWidth === lastW && Math.abs(innerHeight - vh) < 140) return;
+    lastW = innerWidth; clearTimeout(rlT); rlT = setTimeout(relayout, 120);
+  });
+  addEventListener('load', relayout);
+  if (document.fonts) document.fonts.ready.then(relayout);
+  let roT = 0; new ResizeObserver(() => { clearTimeout(roT); roT = setTimeout(() => { measure(); tick(); }, 100); }).observe(document.body);
+  // decode every screen layer up front so nothing pops in mid-scroll
+  addEventListener('load', () => $$('img').forEach(i => i.decode && i.decode().catch(() => {})));
+  layoutShot(); measure(); frame();
 })();
 </script>
 </body>
