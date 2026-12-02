@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CINEMO · Layout Drafts</title>
+<style>
+:root{--paper:#E7E6EA;--ink:#0A0A0A;--mute:#55545B;--line:rgba(10,10,10,.14);--violet:#A884FC;--side:clamp(20px,3.6vw,72px);--gut:clamp(14px,1.8vw,32px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:17px;line-height:1.6;letter-spacing:-.03em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1840px;margin:0 auto;padding:0 var(--side)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+.lb{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+header.wrap{padding-top:clamp(60px,7vw,120px);padding-bottom:clamp(50px,5vw,90px)}
+header .top{grid-column:1/-1;display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--ink);margin-bottom:clamp(50px,6vw,100px)}
+header .lb.side{grid-column:1/span 3;padding-top:8px}
+header .body{grid-column:4/-1}
+h1{margin:0;font-size:clamp(24px,2.2vw,36px);font-weight:600;line-height:1.3}
+header p{margin:14px 0 0;color:var(--mute);max-width:46em}
+.common{grid-column:4/-1;margin-top:clamp(30px,3vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);padding:0;list-style:none}
+.common li{padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.common b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.cards.wrap{padding-bottom:clamp(90px,10vw,160px);row-gap:var(--gut)}
+.card{grid-column:span 4;display:flex;flex-direction:column;text-decoration:none;border-radius:18px;background:#F7F7F9;border:1px solid rgba(10,10,10,.08);overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(20,16,40,.45)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid rgba(10,10,10,.08)}
+.card .tx{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.card .k{display:flex;align-items:center;gap:10px}
+.card .k i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#F2F2F2;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;letter-spacing:0}
+.card h2{margin:16px 0 0;font-size:22px;font-weight:600;line-height:1.3}
+.card p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.card .go{margin-top:auto;padding-top:22px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card .go::after{content:"";width:18px;height:1px;background:currentColor;transition:width .3s ease}
+.card:hover .go::after{width:34px}
+.cur{grid-column:1/-1;margin-top:28px;font-size:14px;color:var(--mute)}
+@media (max-width:960px){.card{grid-column:1/-1}header .lb.side,header .body,.common{grid-column:1/-1}.common{grid-template-columns:1fr}header .body{margin-top:14px}}
+</style>
+</head>
+<body>
+<header class="wrap g">
+  <div class="top lb"><span>CINEMO · Design Showing</span><span>Layout Drafts · 2026.12.02</span></div>
+  <p class="lb side">Drafts</p>
+  <div class="body">
+    <h1>콘텐츠는 그대로,<br>레이아웃만 다르게 세 가지.</h1>
+    <p>세 시안 모두 같은 콘텐츠와 인터랙션을 담고 있어요. 작은 라벨은 왼쪽 3칸에 고정되고, 강조문과 콘텐츠는 오른쪽 9칸 안에서만 스크롤돼요.</p>
+  </div>
+  <ul class="common">
+    <li><b>라벨 고정 + 그리드 정렬</b>왼쪽 라벨 열은 고정, 강조문은 모두 4번째 칸에서 시작</li>
+    <li><b>강조문 행간 130%</b>설명문과의 간격도 좁혀서 한 덩어리로 읽히게</li>
+    <li><b>섹션 간격 확대</b>섹션과 블록 사이에 충분한 여백, BEFORE → AFTER는 본문 열 안으로</li>
+  </ul>
+</header>
+<main class="wrap g cards">
+  <a class="card" href="a/"><img src="thumbs/a.webp" alt="시안 A 미리보기: 큰 챕터 번호와 고정 인덱스가 있는 레이아웃"><div class="tx">
+    <span class="k"><i>A</i><span class="lb">Index</span></span>
+    <h2>인덱스 레일</h2>
+    <p>Swiss 에디토리얼. 왼쪽 레일에 큰 챕터 번호와 섹션 목차가 고정되고, 지금 읽는 항목이 보라색으로 표시돼요. 섹션마다 얇은 상단 라인이 있어요.</p>
+    <span class="go">시안 보기</span></div></a>
+  <a class="card" href="b/"><img src="thumbs/b.webp" alt="시안 B 미리보기: 큰 외곽선 숫자가 있는 챕터 화면"><div class="tx">
+    <span class="k"><i>B</i><span class="lb">Chapter</span></span>
+    <h2>챕터 슬라이드</h2>
+    <p>섹션마다 큰 외곽선 숫자와 강조문이 있는 한 화면짜리 챕터가 먼저 나오고, 내용이 담긴 시트가 그 위로 올라와요. 흐름이 가장 영화적이에요.</p>
+    <span class="go">시안 보기</span></div></a>
+  <a class="card" href="c/"><img src="thumbs/c.webp" alt="시안 C 미리보기: 통계가 타일로 정리된 보드형 레이아웃"><div class="tx">
+    <span class="k"><i>C</i><span class="lb">Board</span></span>
+    <h2>보드 타일</h2>
+    <p>모든 블록을 둥근 타일에 담은 보드형. 리서치 수치, 인터뷰, 프로세스가 각자 카드로 정리돼서 텍스트가 덜 무겁게 보여요.</p>
+    <span class="go">시안 보기</span></div></a>
+  <p class="cur">현재 배포 버전: <a href="../">hanstarlee.github.io/CINEMO</a></p>
+</main>
+</body>
+</html>
