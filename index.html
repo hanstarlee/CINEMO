@@ -42,7 +42,7 @@ section{position:relative}
 .tag{font-family:var(--f-disp);font-size:13px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;line-height:1.5;color:var(--mute)}
 h2{text-wrap:balance}
 /* one size for every statement: same as the interview question */
-.tagline h1,h2,h3,.iv-qn,.nd-t,.dbox__t,.chain__meta p.big,.outro__line{font-size:clamp(22px,2vw,32px);font-weight:600;line-height:1.45;letter-spacing:-.03em}
+.tagline h1,h2,h3,.iv-qn,.nd-t,.dbox__t,.chain__meta p.big{font-size:clamp(22px,2vw,32px);font-weight:600;line-height:1.45;letter-spacing:-.03em}
 .lead{max-width:44em;margin-top:22px;color:var(--mute)}
 .head{row-gap:18px;padding-top:clamp(110px,13vw,190px);padding-bottom:clamp(44px,5vw,80px)}
 
@@ -370,11 +370,6 @@ h2{text-wrap:balance}
 .phone b{display:block;font-size:20px;font-weight:600}
 .phone span{display:block;margin-top:6px;color:var(--mute)}
 
-/* ===== fin ===== */
-.outro{padding-top:clamp(120px,16vw,240px);padding-bottom:clamp(100px,12vw,180px);overflow:hidden}
-.outro__mark{display:block;width:100%;height:auto;filter:drop-shadow(0 0 48px rgba(168,132,252,.32));cursor:crosshair}
-.outro__line{margin-top:clamp(36px,4vw,60px)}
-.outro .tag{margin-top:18px}
 
 @media (max-width:1100px){.csheet > div{grid-column:span 6}.stat{grid-column:span 6}.sw,.sw:first-child{grid-column:span 4}}
 @media (max-width:860px){
@@ -397,6 +392,24 @@ h2{text-wrap:balance}
   .cv-logo{opacity:1!important;animation:none!important}.cv-arc path{stroke-dashoffset:0!important;animation:none!important}
   .js .iv-item:not(.in) .iv-bub,.js .iv-item:not(.in) .iv-who{opacity:1;transform:none}
 }
+/* ===== playback: the screens play on the car display like a film, then loop ===== */
+.playback{padding:clamp(120px,12vw,220px) 0 0}
+.pb{position:relative;margin:0;width:100%;aspect-ratio:16/9;overflow:hidden;background:#111}
+.pb__photo{position:absolute;inset:0;width:100%;height:100%}
+.pb__screen{position:absolute;left:22.5%;top:19.722%;width:54.948%;height:55%;overflow:hidden;border-radius:1.4% / 2.5%;background:#000;container-type:inline-size;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.pb__screen > img,.pb__screen > .pb-l{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;will-change:opacity}
+.pb__screen > img.pb-toast{left:22.083%;top:3.333%;width:55.833%;height:13.148%;will-change:transform,opacity}
+.pb__screen > img.pb-panel{top:52.13%;height:47.87%;opacity:1;transform:translate3d(0,100%,0);will-change:transform}
+.pb__screen > img.pb-dd{left:83.958%;top:55.833%;width:13.4375%;height:34.074%}
+.pb-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,rgba(120,70,255,.45),rgba(80,40,200,.15) 60%,transparent) 50% 50%/73cqw 47cqw no-repeat,linear-gradient(#05030c,#0d0722 60%,#160b38);z-index:6}
+.pb-intro svg.lg{width:31.25cqw;height:auto;overflow:visible;fill:#D9CCFF;opacity:0;filter:drop-shadow(0 0 .73cqw rgba(150,100,255,.9)) drop-shadow(0 0 2.5cqw rgba(120,70,255,.6))}
+.pb-intro svg.arc{width:42.7cqw;height:3.65cqw;margin-top:1.35cqw;overflow:visible}
+.pb-intro svg.arc path{fill:none;stroke:#B58CFF;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #8F5BFF);vector-effect:non-scaling-stroke}
+.pb-tp{position:absolute;width:4.6%;aspect-ratio:1;margin:-2.3% 0 0 -2.3%;border-radius:50%;background:rgba(214,210,228,.55);border:2px solid #fff;box-shadow:0 0 0 2px rgba(24,18,38,.5),0 0 0 .6cqw rgba(255,255,255,.16),0 .4cqw 1.6cqw rgba(0,0,0,.5);opacity:0;z-index:8;pointer-events:none}
+.pb-tp i{position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);opacity:0}
+.pb-trail{position:absolute;left:50%;width:.55%;margin-left:-.275%;border-radius:99px;background:linear-gradient(to top,rgba(255,255,255,0),rgba(255,255,255,.55));opacity:0;z-index:7;pointer-events:none}
+.pb-black{position:absolute;inset:0;background:#000;opacity:0;z-index:9;pointer-events:none}
+.pb__glass{position:absolute;inset:0;z-index:10;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.07),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.035))}
 </style>
 </head>
 <body>
@@ -707,26 +720,39 @@ h2{text-wrap:balance}
   </div>
 </section>
 
-<!-- FIN -->
-<section id="fin" class="tone-dark outro">
-  <div class="wrap">
-    <svg class="outro__mark" id="outroMark" viewBox="52 714 1816 308" role="img" aria-label="CINEMO">
-      <defs>
-        <linearGradient id="flowGrad" gradientUnits="userSpaceOnUse" x1="52" y1="0" x2="1868" y2="0" spreadMethod="repeat">
-          <stop offset="0" stop-color="#A884FC"/><stop offset=".22" stop-color="#B838F8"/><stop offset=".46" stop-color="#E58CF5"/><stop offset=".72" stop-color="#6B6CFF"/><stop offset="1" stop-color="#A884FC"/>
-          <animateTransform class="flow-anim" attributeName="gradientTransform" type="translate" from="0 0" to="1816 0" dur="9s" repeatCount="indefinite"/>
-        </linearGradient>
-        <radialGradient id="glint" gradientUnits="userSpaceOnUse" cx="-2000" cy="868" r="380">
-          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".18"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <use href="#wm" fill="url(#flowGrad)"/>
-      <use href="#wm" fill="url(#glint)"/>
-    </svg>
-    <p class="outro__line">차 안을 나만의 영화관으로,</p>
-    <p class="tag">Your Personal Cinema</p>
-  </div>
+<!-- PLAYBACK -->
+<section id="playback" class="playback tone-light" aria-label="차량 디스플레이에서 재생되는 CINEMO 화면">
+    <figure class="pb" id="pb">
+      <img class="pb__photo" src="img/dash-front.webp" width="1920" height="1080" alt="정면에서 본 차량 대시보드와 센터 디스플레이">
+      <div class="pb__screen" id="pbScreen" aria-hidden="true">
+        <img data-k="home" src="img/home.webp" alt="">
+        <img data-k="mode0" src="img/mode0.webp" alt="">
+        <img data-k="mode1" src="img/mode1.webp" alt="">
+        <img data-k="mode2" src="img/mode2.webp" alt="">
+        <img data-k="mode3" src="img/mode3.webp" alt="">
+        <img data-k="mode4" src="img/mode4.webp" alt="">
+        <img data-k="view" src="img/view.webp" alt="">
+        <img data-k="toastA" class="pb-toast" src="img/toast_energy.webp" alt="">
+        <img data-k="toastB" class="pb-toast" src="img/toast_approach.webp" alt="">
+        <img data-k="ctrl" src="img/controls_layer.webp" alt="">
+        <img data-k="stop" src="img/sheet_top.webp" alt="">
+        <img data-k="panel" class="pb-panel" src="img/sheet_panel.webp" alt="">
+        <img data-k="dd" class="pb-dd" src="img/dropdown.webp" alt="">
+        <div class="pb-l pb-intro" data-k="intro">
+          <svg class="lg" viewBox="52 714 1816 308"><use href="#wm"/></svg>
+          <svg class="arc" viewBox="0 0 800 80" preserveAspectRatio="none"><path pathLength="1" d="M0 70 Q 400 -10 800 70"/></svg>
+        </div>
+        <i class="pb-trail" data-k="trail"></i>
+        <span class="pb-tp" data-k="tp1" style="left:22.97%;top:50.56%"><i></i></span>
+        <span class="pb-tp" data-k="tp2" style="left:61.46%;top:38.89%"><i></i></span>
+        <span class="pb-tp" data-k="tpS" style="left:50%;top:96.85%"><i></i></span>
+        <span class="pb-tp" data-k="tp3" style="left:90.36%;top:59.26%"><i></i></span>
+        <i class="pb-black" data-k="black"></i>
+        <i class="pb__glass"></i>
+      </div>
+    </figure>
 </section>
+
 </main>
 
 <script>
@@ -975,11 +1001,6 @@ h2{text-wrap:balance}
   /* logotype construction: tap toggles it on touch screens */
   const lt = $('.lt'); lt.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') lt.classList.toggle('bp'); });
 
-  /* outro glint */
-  const outro = $('#outroMark'), glint = $('#glint');
-  $('#fin').addEventListener('pointermove', e => { const r = outro.getBoundingClientRect(); glint.setAttribute('cx', (52 + (e.clientX - r.left) / r.width * 1816).toFixed(0)); glint.setAttribute('cy', (714 + (e.clientY - r.top) / r.height * 308).toFixed(0)); });
-  $('#fin').addEventListener('pointerleave', () => glint.setAttribute('cx', '-2000'));
-  if (reduce) $$('.flow-anim').forEach(s => s.remove());
 
   let ticking = false;
   function frame() { ticking = false; sy = scrollY; updShot(); updCollapse(); updDim(); updExpand(); updScreens(); updPrio(); updGhosts(); }
@@ -998,6 +1019,72 @@ h2{text-wrap:balance}
   // decode every screen layer up front so nothing pops in mid-scroll
   addEventListener('load', () => $$('img').forEach(i => i.decode && i.decode().catch(() => {})));
   layoutShot(); measure(); frame();
+})();
+</script>
+<script>
+/* playback: plays once on the car display — cover intro → START CINEMA → cinema mode → watch → notices → controls → environment sheet → preset → fades out to the CINEMO logo and stays there */
+(() => {
+  const box = document.getElementById('pbScreen'); if (!box) return;
+  const el = {}; box.querySelectorAll('[data-k]').forEach(e => el[e.dataset.k] = e);
+  const arc = el.intro.querySelector('.arc path'), logo = el.intro.querySelector('.lg');
+  const L = 25200;   // end of the film; the last frame (the logo) holds
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const ss = (a, b, t) => { const x = cl((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const win = (t, a, b, c, d) => ss(a, b, t) * (1 - ss(c, d, t));   // fade in a→b, out c→d
+  const op = (e, v) => { const s = v.toFixed(3); if (e._o !== s) { e.style.opacity = s; e._o = s; } };
+  const tf = (e, v) => { if (e._t !== v) { e.style.transform = v; e._t = v; } };
+  function flick(u) { if (u < 0) return 0; if (u >= .55) return 1; return u < .15 ? .2 : u < .3 ? 0 : u < .4 ? .7 : .1; }
+  function tap(e, t, a, press, b) {            // appear at a, press at `press`, leave by b
+    op(e, win(t, a, a + 300, b, b + 300));
+    const d = t - press, dip = d > 0 && d < 260 ? Math.sin(d / 260 * Math.PI) : 0;
+    tf(e, `scale(${(1 - dip * .18).toFixed(3)})`);
+    const r = el[e.dataset.k].firstChild, q = cl(d / 650);
+    op(r, d > 0 ? (q < .08 ? q / .08 * .9 : .9 * (1 - q)) : 0); tf(r, `scale(${(1 + q * 1.3).toFixed(3)})`);
+  }
+  function frame(t) {
+    // intro (the showing's own cover)
+    const end = t > 20000;                       // the closing card reuses the cover layer
+    op(el.intro, end ? ss(21800, 22900, t) : 1 - ss(3400, 3900, t));
+    arc.style.strokeDashoffset = (1 - ease(end ? ss(22700, 24100, t) : ss(350, 1750, t))).toFixed(4);
+    op(logo, flick((t - (end ? 23500 : 1250)) / 1200));
+    // full screens
+    op(el.home, t >= 3300 ? 1 : 0);
+    ['mode0', 'mode1', 'mode2', 'mode3', 'mode4'].forEach((k, i) => op(el[k], ss(5900 + i * 600, 6150 + i * 600, t)));
+    op(el.view, ss(9100, 9500, t));
+    // notices slide in from the top
+    const toast = (e, a, b) => { const k = ease(ss(a, a + 650, t)) * (1 - ease(ss(b, b + 550, t))); op(e, t > a && t < b + 600 ? 1 : 0); tf(e, `translate3d(0,${((1 - k) * -150).toFixed(1)}%,0)`); };
+    toast(el.toastA, 10600, 12000); toast(el.toastB, 12400, 13700);
+    // tap → controls
+    tap(el.tp1, t, 4500, 5300, 5600);
+    tap(el.tp2, t, 14100, 14700, 15100);
+    op(el.ctrl, win(t, 14900, 15200, 16500, 16800));
+    // swipe up → environment sheet
+    const m = ease(ss(17100, 17900, t)), y = 96.85 - (96.85 - 55.56) * m;
+    op(el.tpS, win(t, 16800, 17000, 18000, 18200)); el.tpS.style.top = y.toFixed(2) + '%'; tf(el.tpS, 'none');
+    op(el.trail, win(t, 17100, 17250, 17900, 18200)); el.trail.style.top = y.toFixed(2) + '%'; el.trail.style.height = Math.max(0, 96.85 - y).toFixed(2) + '%';
+    op(el.stop, ss(17200, 17700, t));
+    tf(el.panel, `translate3d(0,${((1 - ease(ss(17100, 17950, t))) * 100).toFixed(2)}%,0)`);
+    // preset dropdown, then hold
+    tap(el.tp3, t, 18300, 18900, 19300);
+    op(el.dd, ss(19200, 19500, t)); tf(el.dd, `translate3d(0,${(-3 * (1 - ease(ss(19200, 19600, t)))).toFixed(2)}%,0)`);
+    // fade up from black at the start
+    op(el.black, 1 - ss(0, 450, t));
+  }
+  // every time the frame comes into view the whole film plays once from the intro and ends on the logo (no loop);
+  // it is a showcase film, so it plays even with reduced-motion on
+  let played = 0, last = 0, on = false, raf = 0;
+  const loop = now => {
+    if (!on) return;
+    if (last) played = Math.min(L, played + (now - last)); last = now;
+    frame(played);
+    if (played < L) raf = requestAnimationFrame(loop);
+  };
+  frame(0);
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !on) { on = true; played = 0; last = 0; frame(0); raf = requestAnimationFrame(loop); }
+    else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); }
+  }), { threshold: .6 }).observe(document.getElementById('pb'));
 })();
 </script>
 </body>
