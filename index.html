@@ -395,6 +395,12 @@ h2{text-wrap:balance}
 /* ===== playback: the screens play on the car display like a film, then loop ===== */
 .playback{padding:clamp(120px,12vw,220px) 0 0}
 .pb{position:relative;margin:0;width:100%;aspect-ratio:16/9;overflow:hidden;background:#111}
+.pb__stage{position:absolute;inset:0}
+/* landscape windows: the frame is exactly one screen tall and the 16:9 stage covers it (crops a little at the sides/top-bottom, the display always stays whole) */
+@media (min-aspect-ratio:6/5){
+  .pb{aspect-ratio:auto;height:100vh}
+  .pb__stage{inset:auto;left:50%;top:50%;width:max(100%,calc(100vh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%)}
+}
 .pb__photo{position:absolute;inset:0;width:100%;height:100%}
 .pb__screen{position:absolute;left:22.5%;top:19.722%;width:54.948%;height:55%;overflow:hidden;border-radius:1.4% / 2.5%;background:#000;container-type:inline-size;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
 .pb__screen > img,.pb__screen > .pb-l{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;will-change:opacity}
@@ -722,7 +728,7 @@ h2{text-wrap:balance}
 
 <!-- PLAYBACK -->
 <section id="playback" class="playback tone-light" aria-label="차량 디스플레이에서 재생되는 CINEMO 화면">
-    <figure class="pb" id="pb">
+    <figure class="pb" id="pb"><div class="pb__stage">
       <img class="pb__photo" src="img/dash-front.webp" width="1920" height="1080" alt="정면에서 본 차량 대시보드와 센터 디스플레이">
       <div class="pb__screen" id="pbScreen" aria-hidden="true">
         <img data-k="home" src="img/home.webp" alt="">
@@ -750,7 +756,7 @@ h2{text-wrap:balance}
         <i class="pb-black" data-k="black"></i>
         <i class="pb__glass"></i>
       </div>
-    </figure>
+    </div></figure>
 </section>
 
 </main>
